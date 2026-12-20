@@ -1,5 +1,6 @@
 import os
 import pexpect
+import getpass
 
 SECRET = ""
 USER = os.getlogin()
@@ -8,8 +9,10 @@ PWD = os.getcwd()
 
 def get_secret_phrase():
     global SECRET
-    SECRET = input("Enter secret passphrase:")
-    if not SECRET:
+    SECRET = getpass.getpass("Enter your password: ")
+    Confirm = getpass.getpass("Confirm your password: ")
+    if not SECRET or SECRET != Confirm:
+        print("please enter same password")
         get_secret_phrase()
     return
 
@@ -74,7 +77,7 @@ def enctypt_files():
         child.expect("Enter passphrase")
         child.sendline(SECRET)
         child.expect("Confirm passphrase")
-        cnhild.sendline(SECRET)
+        child.sendline(SECRET)
         child.expect(pexpect.EOF)
         child.close()
         if child.exitstatus != 0:
@@ -125,7 +128,6 @@ def welcome_message():
 def main():
     welcome_message()
     get_secret_phrase()
-    print(SECRET)
     if doEnctypt():
         enctypt_files()
     else:
