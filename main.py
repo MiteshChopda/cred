@@ -5,6 +5,7 @@ import getpass
 SECRET = ""
 USER = os.getlogin()
 PWD = os.getcwd()
+print(PWD)
 
 
 def get_secret_phrase():
